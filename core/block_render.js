@@ -1573,7 +1573,8 @@ Blockly.BlockSvg.prototype.renderDrawRight_ = function(steps,
             this.renderInputShape_(input, cursorX, cursorY + connectionYOffset);
             cursorX += input.renderWidth + Blockly.BlockSvg.SEP_SPACE_X;
             if (input.connection.targetConnection) {
-              cursorX += input.connection.targetConnection.sourceBlock_.outputLeftPadding_()
+              cursorX += input.connection.targetConnection.sourceBlock_.outputLeftPadding_();
+              cursorX += input.connection.targetConnection.sourceBlock_.outputRightPadding_();
             }
           }
         }
@@ -1746,7 +1747,23 @@ Blockly.BlockSvg.prototype.outputLeftPadding_ = function() {
     default: {
       const customShape = Blockly.BlockSvg.CUSTOM_SHAPES.get(this.edgeShape_);
       if (customShape && customShape.outputLeftPadding) {
-        return customShape.outputLeftPadding(this)
+        return customShape.outputLeftPadding(this);
+      }
+    }
+  }
+
+  return 0;
+}
+
+Blockly.BlockSvg.prototype.outputRightPadding_ = function() {
+  if (!this.outputConnection) return 0;
+  const shape = this.getOutputShape();
+
+  switch (shape) {
+    default: {
+      const customShape = Blockly.BlockSvg.CUSTOM_SHAPES.get(this.edgeShape_);
+      if (customShape && customShape.outputRightPadding) {
+        return customShape.outputRightPadding(this);
       }
     }
   }
