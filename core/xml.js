@@ -38,7 +38,7 @@ goog.require('goog.dom');
 
 Blockly.Xml.document_ = document.implementation.createHTMLDocument('');
 Blockly.Xml.createDom_ = function(_tagName, _attributes, _children) {
-  return good.dom.createDom_(Blockly.Xml.document_, arguments);
+  return goog.dom.createDom_(Blockly.Xml.document_, arguments);
 };
 
 /**
