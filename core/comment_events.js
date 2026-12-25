@@ -292,7 +292,7 @@ Blockly.Events.CommentCreate.prototype.run = function(forward) {
         block.setCommentText('', this.commentId, this.xy.x, this.xy.y, this.minimized);
       }
     } else {
-      var xml = Blockly.Xml.createDom_('xml');
+      var xml = goog.dom.createDom('xml');
       xml.appendChild(this.xml);
       Blockly.Xml.domToWorkspace(xml, workspace);
     }
@@ -375,7 +375,7 @@ Blockly.Events.CommentDelete.prototype.run = function(forward) {
       block.setCommentText(this.text, this.commentId, this.xy.x, this.xy.y, this.minimized);
       block.comment.setSize(this.width, this.height);
     } else {
-      var xml = Blockly.Xml.createDom_('xml');
+      var xml = goog.dom.createDom('xml');
       xml.appendChild(this.xml);
       Blockly.Xml.domToWorkspace(xml, workspace);
     }
